@@ -30,6 +30,7 @@
     .nav-links { display: flex; gap: 1.5rem; list-style: none; }
     .nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); text-decoration: none; transition: color 0.2s; }
     .nav-links a:hover { color: var(--navy); }
+    .nav-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -11px; background: none; border: none; color: var(--navy); cursor: pointer; }
 
     section { max-width: var(--max); margin: 0 auto; padding: 3.5rem 2rem; }
     section + section { border-top: 1px solid var(--border); }
@@ -39,6 +40,11 @@
     .btn:hover { background: var(--navy); color: white; }
     .btn.filled { background: var(--navy); color: white; }
     .btn.filled:hover { background: var(--navy-mid); border-color: var(--navy-mid); }
+
+    #about { padding-top: 4rem; padding-bottom: 4rem; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 3rem; align-items: start; }
+    .about-photo { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    h1 { font-family: 'EB Garamond', serif; font-size: 2.7rem; font-weight: 500; color: var(--navy); line-height: 1.2; margin-bottom: 1.25rem; }
 
     .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
     .interest-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem; }
@@ -82,6 +88,9 @@
     .hobby-photo { aspect-ratio: 4/3; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.78rem; text-align: center; padding: 1rem; overflow: hidden; }
     .hobby-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
 
+    .gallery { columns: 4; gap: 1rem; }
+    .gallery img { display: block; width: 100%; height: auto; margin-bottom: 1rem; border-radius: 4px; cursor: zoom-in; break-inside: avoid; }
+
     .contact-wrapper { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 4px; padding: 2rem 2.5rem; max-width: 560px; }
     .contact-wrapper p { color: var(--slate); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.8; }
     .contact-form { display: flex; flex-direction: column; gap: 1rem; }
@@ -106,11 +115,29 @@
     .project-img img, .hobby-photo img { cursor:zoom-in; }
 
 
+    @media (max-width: 860px) {
+      .nav-toggle { display: flex; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 0.5rem 0; background: white; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 0.7rem 2rem; font-size: 0.85rem; }
+      .gallery { columns: 3; }
+    }
     @media (max-width: 640px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links a { padding: 0.7rem 1.25rem; }
+      section { padding: 2.5rem 1.25rem; }
+      #about { padding-top: 2rem; padding-bottom: 2.5rem; }
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+      .about-photo { order: -1; }
+      h1 { font-size: 2.1rem; }
+      .gallery { columns: 2; gap: 0.75rem; }
+      .gallery img { margin-bottom: 0.75rem; }
+      .contact-wrapper { padding: 1.5rem 1.25rem; }
+      input, textarea { font-size: 16px; }
+      .footer-inner { flex-direction: column; gap: 0.75rem; text-align: center; }
       .exp-item { grid-template-columns: 1fr; gap: 0.25rem; }
       .exp-date { text-align: left; }
       .form-row { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
     }
   </style>
 </head>
@@ -119,7 +146,10 @@
 <nav>
   <div class="nav-inner">
     <a class="nav-brand" href="#top">Home —</a>
-    <ul class="nav-links">
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
@@ -133,11 +163,11 @@
 </nav>
 
 <div id="top"></div>
-<section id="about" style="padding-top:4rem;padding-bottom:4rem;">
-  <div style="display:grid;grid-template-columns:1fr 200px;gap:3rem;align-items:start;">
+<section id="about">
+  <div class="about-grid">
     <div>
       <p style="font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate-light);margin-bottom:0.5rem;">Research Assistant · Mechanical Engineering · Penn State University</p>
-      <h1 style="font-family:'EB Garamond',serif;font-size:2.7rem;font-weight:500;color:var(--navy);line-height:1.2;margin-bottom:1.25rem;">Melisa Oshaini Arukgoda<br/><span style="font-style:italic;color:var(--navy-mid);">Geometric Mechanics &amp; Robotics</span></h1>
+      <h1>Melisa Oshaini Arukgoda<br/><span style="font-style:italic;color:var(--navy-mid);">Geometric Mechanics &amp; Robotics</span></h1>
       <p style="color:var(--slate);line-height:1.85;max-width:520px;margin-bottom:1.5rem;">
         I am a Research Assistant in the Department of Mechanical Engineering at Pennsylvania State University, working with Prof. Baxi Chong in the LiBR Lab. My research sits at the intersection of geometric mechanics and collective behavior: I study how contact and physical interaction let groups of simple robots produce locomotion that no single robot can achieve alone, using both physical robot experiments and physics simulation. I hold a B.Sc. (Hons.) in Electronic and Telecommunication Engineering, with a minor in Mathematics, from the University of Moratuwa, Sri Lanka, and was one of 30 fellows selected worldwide for the MIT Summer Geometry Initiative 2025.
       </p>
@@ -157,7 +187,7 @@
         <a class="btn" href="docs/CV_melisa_oshaini_arukgoda.pdf" target="_blank">CV / Résumé</a>
       </div>
     </div>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:0.75rem;">
+    <div class="about-photo">
       <div style="width:200px;height:240px;background:var(--bg-soft);border:1px solid var(--border);border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
         <img src="images/Profile.jpg" alt="Melisa Arukgoda" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<div style=\'display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--text-muted);\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1\' opacity=\'0.4\'><circle cx=\'12\' cy=\'8\' r=\'4\'/><path d=\'M4 20c0-4 3.6-7 8-7s8 3 8 7\'/></svg><span style=\'font-size:0.75rem;text-align:center;padding:0 1rem;\'>Add profile photo</span></div>'">
       </div>
@@ -234,7 +264,7 @@
   <div class="projects-grid">
 
     <div class="project-card">
-      <div class="project-img"><img src="images/fyp.jpg" alt="Kuweni Robot"></div>
+      <div class="project-img"><img src="images/thumbs/fyp.jpg" data-full="images/fyp.jpg" width="800" height="731" loading="lazy" alt="Kuweni Robot"></div>
       <div class="project-body">
         <div class="project-label">HRI · ROS2 · Solidworks · AI  – Jun 2025</div>
         <div class="project-title">Kuweni: Humanoid Robot Receptionist</div>
@@ -246,7 +276,7 @@
     </div>
 
      <div class="project-card">
-      <div class="project-img"><img src="images/coco_full.jpg" alt="Coco Robot"></div>
+      <div class="project-img"><img src="images/thumbs/coco_full.jpg" data-full="images/coco_full.jpg" width="800" height="405" loading="lazy" alt="Coco Robot"></div>
       <div class="project-body">
         <div class="project-label">Robotics · Python · STM32 </div>
         <div class="project-title">Maze Solving Micromouse Robot</div>
@@ -259,7 +289,7 @@
 
 
     <div class="project-card">
-      <div class="project-img"><img src="images/lidar_new.jpg" alt="Lidar"></div>
+      <div class="project-img"><img src="images/thumbs/lidar_new.jpg" data-full="images/lidar_new.jpg" width="800" height="388" loading="lazy" alt="Lidar"></div>
       <div class="project-body">
         <div class="project-label">Robotics · Sensor Optimization · Python</div>
         <div class="project-title">LiDAR Placement Optimization</div>
@@ -271,7 +301,7 @@
     </div>
 
     <div class="project-card">
-      <div class="project-img"><img src="images/mopme_new.jpg" alt="Mopme"></div>
+      <div class="project-img"><img src="images/thumbs/mopme_new.jpg" data-full="images/mopme_new.jpg" width="745" height="882" loading="lazy" alt="Mopme"></div>
       <div class="project-body">
         <div class="project-label">Altium Designer . Solidworks . Android Studio</div>
         <div class="project-title">Dual Mode Robot Mop</div>
@@ -300,8 +330,8 @@
           <li>Identified contact-inhibited and contact-enabled transport regimes using geometric mechanics and robot experiments (manuscript in preparation).</li>
           <li>Simulated robot collectives in MuJoCo and validated lizard-inspired locomotion models with Vicon motion capture.</li>
         </ul>
-        <img src="images/psu.jpeg" alt="Penn State" style="margin-top:0.85rem;width:100%;max-width:420px;height:200px;object-fit:cover;border-radius:4px;border:1px solid var(--border);cursor:zoom-in;"
-      onclick="openLightbox(this.src, this.alt)">
+        <img src="images/thumbs/psu.jpeg" data-full="images/psu.jpeg" width="800" height="1067" loading="lazy" alt="Penn State" style="margin-top:0.85rem;width:100%;max-width:420px;height:200px;object-fit:cover;border-radius:4px;border:1px solid var(--border);cursor:zoom-in;"
+      onclick="openLightbox(this.dataset.full, this.alt)">
       </div>
     </div>
 
@@ -339,8 +369,8 @@
           <li>Penetration-free deformation fields for 3D shapes.</li>
           <li>Topological analysis of AI-generated images.</li>
         </ul>
-        <img src="images/sgi.jpg" alt="MIT SGI" style="margin-top:0.85rem;width:100%;max-width:420px;height:200px;object-fit:cover;border-radius:4px;border:1px solid var(--border);cursor:zoom-in;"
-      onclick="openLightbox(this.src, this.alt)">
+        <img src="images/thumbs/sgi.jpg" data-full="images/sgi.jpg" width="800" height="444" loading="lazy" alt="MIT SGI" style="margin-top:0.85rem;width:100%;max-width:420px;height:200px;object-fit:cover;border-radius:4px;border:1px solid var(--border);cursor:zoom-in;"
+      onclick="openLightbox(this.dataset.full, this.alt)">
       </div>
     </div>
 
@@ -354,8 +384,8 @@
           <li>Built a genetic algorithm pipeline with 2D simulation and tested it across multiple robot geometries.</li>
           <li>Developed a Unity-based educational simulator for the reconfigurable robot Smorphi.</li>
         </ul>
-        <img src="images/sutd.jpeg" alt="SUTD" style="margin-top:0.85rem;width:100%;max-width:420px;height:200px;object-fit:cover;border-radius:4px;border:1px solid var(--border);cursor:zoom-in;"
-      onclick="openLightbox(this.src, this.alt)">
+        <img src="images/thumbs/sutd.jpeg" data-full="images/sutd.jpeg" width="800" height="648" loading="lazy" alt="SUTD" style="margin-top:0.85rem;width:100%;max-width:420px;height:200px;object-fit:cover;border-radius:4px;border:1px solid var(--border);cursor:zoom-in;"
+      onclick="openLightbox(this.dataset.full, this.alt)">
       </div>
     </div>
 
@@ -418,23 +448,23 @@
   Outside of research, I love travelling, cooking, photography, and painting (I try, at least). More often than not, these find their way into how I think about problems in the lab too.
 </p>
   </p>
-    <div style="columns:4;gap:1rem;">
-    <img src="images/me_3.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_4.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_6.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_20.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_12.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_9.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_10.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_11.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_13.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_14.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_15.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_16.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_17.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-     <img src="images/me_18.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-    <img src="images/me_19.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
-     <img src="images/me_1.jpeg" alt="" onclick="openLightbox(this.src)" style="width:100%;margin-bottom:1rem;border-radius:4px;cursor:zoom-in;break-inside:avoid;">
+    <div class="gallery">
+    <img src="images/thumbs/me_3.jpeg" data-full="images/me_3.jpeg" width="500" height="375" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_4.jpeg" data-full="images/me_4.jpeg" width="500" height="667" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_6.jpeg" data-full="images/me_6.jpeg" width="500" height="667" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_20.jpeg" data-full="images/me_20.jpeg" width="500" height="1085" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_12.jpeg" data-full="images/me_12.jpeg" width="500" height="889" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_9.jpeg" data-full="images/me_9.jpeg" width="500" height="500" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_10.jpeg" data-full="images/me_10.jpeg" width="500" height="889" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_11.jpeg" data-full="images/me_11.jpeg" width="500" height="889" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_13.jpeg" data-full="images/me_13.jpeg" width="500" height="666" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_14.jpeg" data-full="images/me_14.jpeg" width="500" height="304" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_15.jpeg" data-full="images/me_15.jpeg" width="500" height="375" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_16.jpeg" data-full="images/me_16.jpeg" width="500" height="375" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_17.jpeg" data-full="images/me_17.jpeg" width="500" height="375" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+     <img src="images/thumbs/me_18.jpeg" data-full="images/me_18.jpeg" width="500" height="375" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+    <img src="images/thumbs/me_19.jpeg" data-full="images/me_19.jpeg" width="500" height="375" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
+     <img src="images/thumbs/me_1.jpeg" data-full="images/me_1.jpeg" width="500" height="889" loading="lazy" alt="" onclick="openLightbox(this.dataset.full)">
 
   </div>
 
@@ -499,10 +529,18 @@
     document.getElementById('lightbox').classList.remove('active');
     document.body.style.overflow = '';
   }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+  }
+  navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); setMenu(false); } });
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.project-img img, .hobby-photo img').forEach(img => {
-      img.addEventListener('click', () => openLightbox(img.src, img.alt));
+      img.addEventListener('click', () => openLightbox(img.dataset.full || img.src, img.alt));
     });
   });
 </script>
